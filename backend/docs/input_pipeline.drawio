@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.4">
+  <diagram id="input-pipeline-flow" name="Input Pipeline">
+    <mxGraphModel dx="946" dy="563" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontSize=14;fontStyle=1;shadow=1;" value="사용자 입력" vertex="1">
+          <mxGeometry height="60" width="200" x="180" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#555555;" target="parsing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parsing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;strokeWidth=2;fontSize=13;shadow=1;" value="&lt;b&gt;파싱&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;tool / intent / action 추출&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="160" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="parsing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#555555;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="toolbox">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="310" />
+              <mxPoint x="340" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="toolbox" parent="1" style="swimlane;startSize=36;whiteSpace=wrap;html=1;fillColor=#EDE7F6;strokeColor=#512DA8;strokeWidth=2;fontSize=14;fontStyle=1;shadow=1;" value="TOOL 호출" vertex="1">
+          <mxGeometry height="100" width="360" x="250" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tool_interact" parent="toolbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7E57C2;strokeColor=#4527A0;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;shadow=1;" value="interact()" vertex="1">
+          <mxGeometry height="36" width="95" x="15" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tool_use" parent="toolbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7E57C2;strokeColor=#4527A0;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;shadow=1;" value="use()" vertex="1">
+          <mxGeometry height="36" width="95" x="130" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tool_action" parent="toolbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7E57C2;strokeColor=#4527A0;strokeWidth=1;fontSize=12;fontColor=#FFFFFF;shadow=1;" value="action()" vertex="1">
+          <mxGeometry height="36" width="95" x="248" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="toolbox" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#555555;entryX=0.502;entryY=0.871;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.79;exitY=-0.04;exitDx=0;exitDy=0;exitPerimeter=0;" target="result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="310" />
+              <mxPoint x="581" y="310" />
+            </Array>
+            <mxPoint x="650" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="result" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=0.25;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=13;shadow=1;" value="&lt;b&gt;결과&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;JSON response&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="230" x="465" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#555555;" target="game">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;strokeWidth=2;fontSize=13;shadow=1;" value="&lt;b&gt;Game 반영&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;상태 업데이트 / 화면 출력&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="460" y="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
